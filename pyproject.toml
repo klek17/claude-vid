@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claude-vid"
+version = "0.1.0"
+description = "Fully local document-to-video generator: news broadcast and TikTok short-form formats"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.31",
+    "pyyaml>=6.0",
+    "pillow>=10.0",
+    "numpy>=1.24",
+    "moviepy>=2.0",
+]
+
+[project.optional-dependencies]
+# Full local model stack for a GPU box (DGX): LLM served separately via
+# Ollama/vLLM; these cover TTS, image gen, and caption alignment.
+dgx = [
+    "coqui-tts>=0.24",
+    "torch>=2.1",
+    "diffusers>=0.27",
+    "transformers>=4.39",
+    "accelerate>=0.28",
+    "faster-whisper>=1.0",
+]
+docs = ["python-docx>=1.1", "pypdf>=4.0"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+claude-vid = "claude_vid.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["claude_vid*"]

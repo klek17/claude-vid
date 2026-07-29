@@ -1,0 +1,40 @@
+# claude-vid configuration — everything runs on the local machine.
+# Copy this file and pass it with:  claude-vid generate doc.md --config my.yaml
+
+llm:
+  # Any OpenAI-compatible LOCAL server. Ollama: http://localhost:11434/v1
+  # vLLM: http://localhost:8000/v1
+  base_url: http://localhost:11434/v1
+  model: qwen2.5:72b        # DGX-class default; llama3.1:70b also works well
+  temperature: 0.3
+  max_tokens: 4096
+  enabled: true             # false = verbatim template scripts, no LLM at all
+
+tts:
+  backend: xtts             # xtts | piper | silence
+  language: en
+  # Optional 6-30s reference WAVs to clone specific voices per format:
+  news_speaker_wav: ""
+  tiktok_speaker_wav: ""
+  # Built-in XTTS studio voices used when no reference WAV is set:
+  news_speaker: "Damien Black"
+  tiktok_speaker: "Tammie Ema"
+
+visuals:
+  backend: sdxl             # sdxl | procedural
+  sdxl_model: stabilityai/stable-diffusion-xl-base-1.0
+  sdxl_steps: 30
+  seed: 1234
+
+render:
+  fps: 30
+  news_brand: "BRIEFING NEWS"
+  tiktok_handle: "@exec.briefing"
+  crf: 19
+
+fidelity:
+  verify_with_llm: true     # second LLM pass flags unsupported claims
+  max_regenerations: 1      # retries with violation feedback before failing
+  enforce_verbatim_quotes: true
+
+work_dir: outputs
